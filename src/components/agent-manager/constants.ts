@@ -8,6 +8,7 @@ export const CLI_PROVIDERS: CliProvider[] = [
   "gemini",
   "opencode",
   "kimi",
+  "picoclaw",
   "copilot",
   "antigravity",
   "api",

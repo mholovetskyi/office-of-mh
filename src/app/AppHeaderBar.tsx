@@ -19,6 +19,7 @@ interface AppHeaderBarProps {
   decisionInboxCount: number;
   agentStatusLabel: string;
   reportLabel: string;
+  artifactsCatalogLabel: string;
   announcementLabel: string;
   roomManagerLabel: string;
   officePackControl?: {
@@ -34,6 +35,7 @@ interface AppHeaderBarProps {
   onOpenDecisionInbox: () => void;
   onOpenAgentStatus: () => void;
   onOpenReportHistory: () => void;
+  onOpenArtifactsCatalog: () => void;
   onOpenAnnouncement: () => void;
   onOpenRoomManager: () => void;
   onToggleTheme: () => void;
@@ -51,6 +53,7 @@ export default function AppHeaderBar({
   decisionInboxCount,
   agentStatusLabel,
   reportLabel,
+  artifactsCatalogLabel,
   announcementLabel,
   roomManagerLabel,
   officePackControl,
@@ -61,6 +64,7 @@ export default function AppHeaderBar({
   onOpenDecisionInbox,
   onOpenAgentStatus,
   onOpenReportHistory,
+  onOpenArtifactsCatalog,
   onOpenAnnouncement,
   onOpenRoomManager,
   onToggleTheme,
@@ -154,10 +158,13 @@ export default function AppHeaderBar({
           {decisionInboxCount > 0 && <span className="header-decision-badge">{decisionInboxCount}</span>}
         </button>
         <button onClick={onOpenAgentStatus} className="header-action-btn header-action-btn-secondary mobile-hidden">
-          &#x1F6E0; {agentStatusLabel}
+          🛠 {agentStatusLabel}
         </button>
         <button onClick={onOpenReportHistory} className="header-action-btn header-action-btn-secondary mobile-hidden">
           {reportLabel}
+        </button>
+        <button onClick={onOpenArtifactsCatalog} className="header-action-btn header-action-btn-secondary mobile-hidden">
+          {artifactsCatalogLabel}
         </button>
         <button onClick={onOpenAnnouncement} className="header-action-btn header-action-btn-secondary">
           <span className="sm:hidden">📢</span>
@@ -282,7 +289,7 @@ export default function AppHeaderBar({
                   className="flex w-full items-center gap-2 px-3 py-2 text-left text-sm transition hover:opacity-80"
                   style={{ color: "var(--th-text-primary)" }}
                 >
-                  &#x1F6E0; {agentStatusLabel}
+                  🛠 {agentStatusLabel}
                 </button>
                 <button
                   onClick={() => {
@@ -293,6 +300,16 @@ export default function AppHeaderBar({
                   style={{ color: "var(--th-text-primary)" }}
                 >
                   {reportLabel}
+                </button>
+                <button
+                  onClick={() => {
+                    onOpenArtifactsCatalog();
+                    onCloseMobileHeaderMenu();
+                  }}
+                  className="flex w-full items-center gap-2 px-3 py-2 text-left text-sm transition hover:opacity-80"
+                  style={{ color: "var(--th-text-primary)" }}
+                >
+                  {artifactsCatalogLabel}
                 </button>
                 <button
                   onClick={() => {

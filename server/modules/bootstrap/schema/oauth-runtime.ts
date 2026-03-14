@@ -144,7 +144,7 @@ export function initializeOAuthRuntime(deps: OAuthRuntimeDeps): OAuthRuntimeHelp
           workflow_pack_key TEXT NOT NULL DEFAULT 'development',
           role TEXT NOT NULL CHECK(role IN ('team_leader','senior','junior','intern')),
           acts_as_planning_leader INTEGER NOT NULL DEFAULT 0 CHECK(acts_as_planning_leader IN (0,1)),
-          cli_provider TEXT CHECK(cli_provider IN ('claude','codex','gemini','opencode','kimi','copilot','antigravity','api')),
+          cli_provider TEXT CHECK(cli_provider IN ('claude','codex','gemini','opencode','kimi','picoclaw','copilot','antigravity','api')),
           oauth_account_id TEXT,
           api_provider_id TEXT,
           api_model TEXT,
@@ -199,6 +199,67 @@ export function initializeOAuthRuntime(deps: OAuthRuntimeDeps): OAuthRuntimeHelp
   } catch {
     /* migration already done or not needed */
   }
+  // Extend agents CHECK constraint to include 'picoclaw' for DBs that already have 'kimi'
+  try {
+    const agentSql2 =
+      (db.prepare("SELECT sql FROM sqlite_master WHERE type='table' AND name='agents'").get() as any)?.sql ?? "";
+    if (agentSql2 && agentSql2.includes("'kimi'") && !agentSql2.includes("'picoclaw'")) {
+      const workflowPackExpr2 = hasColumn("agents", "workflow_pack_key")
+        ? "COALESCE(workflow_pack_key, 'development')"
+        : "'development'";
+      runInTransaction(() => {
+        db.exec(`
+        DROP TABLE IF EXISTS agents_new;
+        CREATE TABLE agents_new (
+          id TEXT PRIMARY KEY,
+          name TEXT NOT NULL,
+          name_ko TEXT NOT NULL DEFAULT '',
+          name_ja TEXT NOT NULL DEFAULT '',
+          name_zh TEXT NOT NULL DEFAULT '',
+          department_id TEXT REFERENCES departments(id),
+          workflow_pack_key TEXT NOT NULL DEFAULT 'development',
+          role TEXT NOT NULL CHECK(role IN ('team_leader','senior','junior','intern')),
+          acts_as_planning_leader INTEGER NOT NULL DEFAULT 0 CHECK(acts_as_planning_leader IN (0,1)),
+          cli_provider TEXT CHECK(cli_provider IN ('claude','codex','gemini','opencode','kimi','picoclaw','copilot','antigravity','api')),
+          oauth_account_id TEXT,
+          api_provider_id TEXT,
+          api_model TEXT,
+          cli_model TEXT,
+          cli_reasoning_level TEXT,
+          avatar_emoji TEXT NOT NULL DEFAULT '🤖',
+          sprite_number INTEGER,
+          personality TEXT,
+          status TEXT NOT NULL DEFAULT 'idle' CHECK(status IN ('idle','working','break','offline')),
+          current_task_id TEXT,
+          stats_tasks_done INTEGER DEFAULT 0,
+          stats_xp INTEGER DEFAULT 0,
+          created_at INTEGER DEFAULT (unixepoch()*1000)
+        );
+        INSERT INTO agents_new (
+          id, name, name_ko, name_ja, name_zh, department_id, workflow_pack_key,
+          role, acts_as_planning_leader, cli_provider, oauth_account_id,
+          api_provider_id, api_model, cli_model, cli_reasoning_level,
+          avatar_emoji, sprite_number, personality, status, current_task_id,
+          stats_tasks_done, stats_xp, created_at
+        )
+        SELECT
+          id, name, name_ko, name_ja, name_zh, department_id,
+          ${workflowPackExpr2},
+          role,
+          COALESCE(acts_as_planning_leader, 0),
+          cli_provider, oauth_account_id,
+          api_provider_id, api_model, cli_model, cli_reasoning_level,
+          avatar_emoji, sprite_number, personality, status, current_task_id,
+          stats_tasks_done, stats_xp, created_at
+        FROM agents;
+        DROP TABLE agents;
+        ALTER TABLE agents_new RENAME TO agents;
+      `);
+      });
+    }
+  } catch {
+    /* migration already done or not needed */
+  }
   try {
     const historySql =
       (db.prepare("SELECT sql FROM sqlite_master WHERE type='table' AND name='skill_learning_history'").get() as any)
@@ -210,7 +271,52 @@ export function initializeOAuthRuntime(deps: OAuthRuntimeDeps): OAuthRuntimeHelp
         CREATE TABLE skill_learning_history_new (
           id TEXT PRIMARY KEY,
           job_id TEXT NOT NULL,
-          provider TEXT NOT NULL CHECK(provider IN ('claude','codex','gemini','opencode','kimi','copilot','antigravity','api')),
+          provider TEXT NOT NULL CHECK(provider IN ('claude','codex','gemini','opencode','kimi','picoclaw','copilot','antigravity','api')),
+          repo TEXT NOT NULL,
+          skill_id TEXT NOT NULL,
+          skill_label TEXT NOT NULL,
+          status TEXT NOT NULL CHECK(status IN ('queued','running','succeeded','failed')),
+          command TEXT NOT NULL,
+          error TEXT,
+          run_started_at INTEGER,
+          run_completed_at INTEGER,
+          created_at INTEGER DEFAULT (unixepoch()*1000),
+          updated_at INTEGER DEFAULT (unixepoch()*1000),
+          UNIQUE(job_id, provider)
+        );
+        INSERT INTO skill_learning_history_new (
+          id, job_id, provider, repo, skill_id, skill_label, status, command,
+          error, run_started_at, run_completed_at, created_at, updated_at
+        )
+        SELECT
+          id, job_id, provider, repo, skill_id, skill_label, status, command,
+          error, run_started_at, run_completed_at, created_at, updated_at
+        FROM skill_learning_history;
+        DROP TABLE skill_learning_history;
+        ALTER TABLE skill_learning_history_new RENAME TO skill_learning_history;
+        CREATE INDEX IF NOT EXISTS idx_skill_learning_history_provider_status_updated
+          ON skill_learning_history(provider, status, updated_at DESC);
+        CREATE INDEX IF NOT EXISTS idx_skill_learning_history_skill_lookup
+          ON skill_learning_history(provider, repo, skill_id, updated_at DESC);
+      `);
+      });
+    }
+  } catch {
+    /* migration already done or not needed */
+  }
+  // Extend skill_learning_history CHECK constraint to include 'picoclaw' for DBs that already have 'kimi'
+  try {
+    const historySql2 =
+      (db.prepare("SELECT sql FROM sqlite_master WHERE type='table' AND name='skill_learning_history'").get() as any)
+        ?.sql ?? "";
+    if (historySql2 && historySql2.includes("'kimi'") && !historySql2.includes("'picoclaw'")) {
+      runInTransaction(() => {
+        db.exec(`
+        DROP TABLE IF EXISTS skill_learning_history_new;
+        CREATE TABLE skill_learning_history_new (
+          id TEXT PRIMARY KEY,
+          job_id TEXT NOT NULL,
+          provider TEXT NOT NULL CHECK(provider IN ('claude','codex','gemini','opencode','kimi','picoclaw','copilot','antigravity','api')),
           repo TEXT NOT NULL,
           skill_id TEXT NOT NULL,
           skill_label TEXT NOT NULL,

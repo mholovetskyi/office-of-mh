@@ -262,7 +262,7 @@ export async function getActiveAgents(): Promise<ActiveAgentInfo[]> {
 export interface CliProcessInfo {
   pid: number;
   ppid: number | null;
-  provider: "claude" | "codex" | "gemini" | "opencode" | "kimi" | "node" | "python";
+  provider: "claude" | "codex" | "gemini" | "opencode" | "kimi" | "picoclaw" | "node" | "python";
   executable: string;
   command: string;
   is_tracked: boolean;
@@ -403,4 +403,33 @@ export async function getProjectBranches(
   projectId: string,
 ): Promise<{ branches: string[]; current_branch: string | null }> {
   return request<{ branches: string[]; current_branch: string | null }>(`/api/projects/${projectId}/branches`);
+}
+
+// ── Artifact Catalog ──────────────────────────────────────────────────────
+
+export interface ArtifactItem extends TaskReportDocument {
+  task_id: string;
+  task_title: string;
+  agent_name: string;
+  agent_name_ko: string;
+  completed_at: number | null;
+}
+
+export async function getArtifacts(limit = 100): Promise<ArtifactItem[]> {
+  const j = await request<{ ok: boolean; artifacts: ArtifactItem[] }>(`/api/artifacts?limit=${limit}`);
+  return j.artifacts;
+}
+
+export async function saveArtifactContent(
+  filePath: string,
+  content: string,
+): Promise<{ ok: boolean; size_bytes: number; updated_at: number }> {
+  return put<{ ok: boolean; size_bytes: number; updated_at: number }>("/api/artifacts/content", {
+    path: filePath,
+    content,
+  });
+}
+
+export function getArtifactDownloadUrl(filePath: string): string {
+  return `/api/artifacts/download?path=${encodeURIComponent(filePath)}`;
 }

@@ -43,6 +43,15 @@ export function createPlanningArchiveTools(deps: CreatePlanningArchiveToolsDeps)
         if (/^\(Use `node --trace-warnings/i.test(line)) return false;
         if (/^command\s+["'`]/i.test(line)) return false;
         if (/^\[[A-Za-z-]+\]\s+/.test(line) && line.includes("listening on http://")) return false;
+        // PicoClaw: banner art, timestamped log lines, interactive prompts, standalone emoji
+        if (/[═╗╔╚╝║█▓▒░╬╣╠╩╦╟╢╤╧╨╥]/.test(line)) return false;
+        if (/^\d{4}\/\d{2}\/\d{2}\s+\d{2}:\d{2}:\d{2}\s+\[/.test(line)) return false;
+        if (/^🦞\s*(Interactive mode|You:|$)|^Goodbye!$/i.test(line)) return false;
+        if (/^reading prompt from stdin\.{0,3}$/i.test(line)) return false;
+        // Claw-Empire internal metadata that leaks into message content
+        if (/\{session_key=|channel=cli|sender_id=cron|chat_id=direct/.test(line)) return false;
+        // Generic: strip log-style prefix lines (e.g. "[INFO] agent:", "[INFO] tool:")
+        if (/^\[(?:INFO|WARN|ERROR|DEBUG)\]\s/.test(line)) return false;
         return true;
       });
     const text = lines
@@ -232,9 +241,15 @@ export function createPlanningArchiveTools(deps: CreatePlanningArchiveToolsDeps)
           timeoutMs: 45_000,
           noTools: true,
         });
+        const rawText = run.text || "";
+        // Try normalizeConversationReply first (works well for JSON-stream CLI providers)
         summaryMarkdown = cleanArchiveText(
-          normalizeConversationReply(run.text || "", 12_000, { maxSentences: 0 }).trim(),
+          normalizeConversationReply(rawText, 12_000, { maxSentences: 0 }).trim(),
         );
+        // If too short, try the raw text directly (PicoClaw produces plain text, not JSON)
+        if ((!summaryMarkdown || summaryMarkdown.length < 240) && rawText.trim().length >= 240) {
+          summaryMarkdown = cleanArchiveText(rawText);
+        }
       } catch {
         summaryMarkdown = "";
       }

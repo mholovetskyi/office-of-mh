@@ -82,6 +82,7 @@ export default function App() {
   const [oauthResult, setOauthResult] = useState<OAuthCallbackResult | null>(null);
   const [taskReport, setTaskReport] = useState<TaskReportDetail | null>(null);
   const [showReportHistory, setShowReportHistory] = useState(false);
+  const [showArtifactsCatalog, setShowArtifactsCatalog] = useState(false);
   const [showAgentStatus, setShowAgentStatus] = useState(false);
   const [showRoomManager, setShowRoomManager] = useState(false);
   const [showDecisionInbox, setShowDecisionInbox] = useState(false);
@@ -453,6 +454,7 @@ export default function App() {
       onOpenDecisionInbox={actions.handleOpenDecisionInbox}
       onOpenAgentStatus={() => setShowAgentStatus(true)}
       onOpenReportHistory={() => setShowReportHistory(true)}
+      onOpenArtifactsCatalog={() => setShowArtifactsCatalog(true)}
       onOpenAnnouncement={actions.handleOpenAnnouncement}
       onOpenRoomManager={() => setShowRoomManager(true)}
       onDismissAutoUpdateNotice={actions.handleDismissAutoUpdateNotice}
@@ -539,6 +541,8 @@ export default function App() {
         onCloseTaskReport={() => setTaskReport(null)}
         showReportHistory={showReportHistory}
         onCloseReportHistory={() => setShowReportHistory(false)}
+        showArtifactsCatalog={showArtifactsCatalog}
+        onCloseArtifactsCatalog={() => setShowArtifactsCatalog(false)}
         showAgentStatus={showAgentStatus}
         onCloseAgentStatus={() => setShowAgentStatus(false)}
         showRoomManager={showRoomManager}

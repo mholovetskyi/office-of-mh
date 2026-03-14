@@ -321,5 +321,7 @@ export function createTaskReportHelpers(deps: HelperDeps) {
     sortReportDocuments,
     fetchMeetingMinutesForTask,
     buildTaskSection,
+    extractDocumentPathCandidates,
+    readReportDocument,
   };
 }

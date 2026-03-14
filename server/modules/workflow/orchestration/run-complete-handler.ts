@@ -103,10 +103,83 @@ export function createRunCompleteHandler(deps: CreateRunCompleteHandlerDeps) {
     const t = nowMs();
     let finalExitCode = exitCode;
     let result: string | null = null;
+    // Query agent CLI provider once — needed for PicoClaw extraction and team leader report
+    const agentRow = task.assigned_agent_id
+      ? (db.prepare("SELECT cli_provider FROM agents WHERE id = ?").get(task.assigned_agent_id) as
+          | { cli_provider: string }
+          | undefined)
+      : undefined;
     try {
       if (fs.existsSync(logPath)) {
         const raw = fs.readFileSync(logPath, "utf8");
-        result = raw.slice(-2000);
+        if (agentRow?.cli_provider === "picoclaw") {
+          // Extract 🦞-prefixed answer lines, stripping banner/log noise
+          const lines = raw.replace(/\r\n/g, "\n").split("\n");
+          const answer: string[] = [];
+          let capturing = false;
+          for (const line of lines) {
+            const t = line.trim();
+            if (t.startsWith("🦞 ") && !/^🦞\s+(Interactive mode|You:)/.test(t)) {
+              capturing = true;
+              answer.push(t.replace(/^🦞\s*/, ""));
+              continue;
+            }
+            if (capturing) {
+              // Skip PicoClaw interactive prompts that appear mid-stream
+              if (/^🦞\s+(Interactive mode|You:)/.test(t)) continue;
+              if (/^Goodbye!$/.test(t)) continue;
+              if (/[═╗╔╚╝║█▓▒░╬╣╠╩╦╟╢╤╧╨╥]/.test(t)) continue;
+              if (/^\d{4}\/\d{2}\/\d{2}\s+\d{2}:\d{2}:\d{2}\s+\[/.test(t)) continue;
+              if (/^\[(?:INFO|WARN|ERROR|DEBUG)\]\s/.test(t)) continue;
+              if (/\{session_key=|channel=cli|sender_id=cron|chat_id=direct/.test(t)) continue;
+              answer.push(t);
+            }
+          }
+          const cleaned = answer.join("\n").replace(/\n{3,}/g, "\n\n").trim();
+          result = cleaned || raw.slice(-2000);
+
+          // Inline file artifacts referenced in PicoClaw output so the report
+          // contains the actual research content, not just "I created a file..."
+          if (result) {
+            const projectRoot = task.project_path || process.cwd();
+            const wtInfo = taskWorktrees.get(taskId) as { worktreePath?: string } | undefined;
+            // Match file paths like docs/foo.md, ./output/bar.txt, research/baz.json
+            const fileRefPattern = /(?:^|\s)((?:\.\/)?(?:[\w.-]+\/)+[\w.-]+\.(?:md|txt|json|yaml|yml|csv|html|tsx?|jsx?))\b/g;
+            const seen = new Set<string>();
+            let totalAppended = 0;
+            const MAX_INLINE = 6000;
+            let m: RegExpExecArray | null;
+            while ((m = fileRefPattern.exec(result)) !== null) {
+              const relPath = m[1].replace(/^\.\//, "");
+              if (seen.has(relPath)) continue;
+              seen.add(relPath);
+              if (totalAppended >= MAX_INLINE) break;
+              // Try worktree first (agent may have written there), then project root
+              const candidates = wtInfo?.worktreePath
+                ? [path.join(wtInfo.worktreePath, relPath), path.join(projectRoot, relPath)]
+                : [path.join(projectRoot, relPath)];
+              for (const fullPath of candidates) {
+                try {
+                  if (!fs.existsSync(fullPath) || !fs.statSync(fullPath).isFile()) continue;
+                  const sz = fs.statSync(fullPath).size;
+                  if (sz === 0 || sz > 200_000) continue; // skip empty or huge files
+                  let content = fs.readFileSync(fullPath, "utf8").trim();
+                  const budget = MAX_INLINE - totalAppended;
+                  if (content.length > budget) {
+                    content = content.slice(0, budget) + "\n...(truncated)";
+                  }
+                  result += `\n\n---\n📄 File: ${relPath}\n${content}`;
+                  totalAppended += content.length;
+                  break; // found in this candidate, skip next
+                } catch {
+                  /* ignore */
+                }
+              }
+            }
+          }
+        } else {
+          result = raw.slice(-2000);
+        }
       }
     } catch {
       /* ignore */
@@ -482,6 +555,11 @@ export function createRunCompleteHandler(deps: CreateRunCompleteHandlerDeps) {
       }
     }
 
+    // ── Empire: record cost & execution metrics ──
+    if (typeof deps.recordTaskCompletion === "function") {
+      try { deps.recordTaskCompletion(taskId, finalExitCode); } catch { /* non-critical */ }
+    }
+
     if (finalExitCode === 0) {
       // ── SUCCESS: Move to 'review' for team leader check ──
       db.prepare("UPDATE tasks SET status = 'review', updated_at = ? WHERE id = ?").run(t, taskId);
@@ -571,12 +649,21 @@ export function createRunCompleteHandler(deps: CreateRunCompleteHandlerDeps) {
         // Read the task result and pretty-parse it for the report
         let reportBody = "";
         try {
-          const logFile = path.join(logsDir, `${taskId}.log`);
-          if (fs.existsSync(logFile)) {
-            const raw = fs.readFileSync(logFile, "utf8");
-            const pretty = prettyStreamJson(raw);
-            // Take the last ~500 chars of the pretty output as summary
-            reportBody = pretty.length > 500 ? "..." + pretty.slice(-500) : pretty;
+          // For PicoClaw agents, use the already-cleaned result instead of
+          // prettyStreamJson (which returns raw text for non-JSON output,
+          // including all PicoClaw noise like 🦞 You: prompts).
+          if (agentRow?.cli_provider === "picoclaw" && result) {
+            // Allow more chars for PicoClaw since result may include inlined file artifacts
+            const picoLimit = 6000;
+            reportBody = result.length > picoLimit ? "..." + result.slice(-picoLimit) : result;
+          } else {
+            const logFile = path.join(logsDir, `${taskId}.log`);
+            if (fs.existsSync(logFile)) {
+              const raw = fs.readFileSync(logFile, "utf8");
+              const pretty = prettyStreamJson(raw);
+              // Take the last ~500 chars of the pretty output as summary
+              reportBody = pretty.length > 500 ? "..." + pretty.slice(-500) : pretty;
+            }
           }
         } catch {
           /* ignore */

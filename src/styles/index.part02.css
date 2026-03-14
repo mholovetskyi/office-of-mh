@@ -33,7 +33,7 @@
 [data-theme="light"] .bg-orange-900 .text-white,
 [data-theme="light"] .bg-red-900 .text-white,
 [data-theme="light"] .bg-cyan-900 .text-white {
-  color: #374151 !important;
+  color: #1d1d1f !important;
 }
 
 /* Kanban column border overrides (-700 accent borders → light) */
@@ -64,10 +64,10 @@
 
 /* Active/All filter button text for readability */
 [data-theme="light"] .text-emerald-200 {
-  color: #059669 !important;
+  color: #248a3d !important;
 }
 [data-theme="light"] .text-orange-200 {
-  color: #c2410c !important;
+  color: #c93400 !important;
 }
 [data-theme="light"] .text-cyan-100 {
   color: #0891b2 !important;
@@ -108,45 +108,45 @@
 
 /* ── Accent backgrounds: task action buttons ── */
 [data-theme="light"] .bg-green-700 {
-  background-color: #059669 !important;
+  background-color: #248a3d !important;
   color: #fff !important;
 }
 [data-theme="light"] [class*="hover\\:bg-green-600"]:hover {
-  background-color: #10b981 !important;
+  background-color: #30d158 !important;
 }
 [data-theme="light"] .bg-red-800 {
-  background-color: #dc2626 !important;
+  background-color: #ff3b30 !important;
   color: #fff !important;
 }
 [data-theme="light"] [class*="hover\\:bg-red-700"]:hover {
-  background-color: #ef4444 !important;
+  background-color: #ff6961 !important;
 }
 [data-theme="light"] .bg-blue-700 {
-  background-color: #2563eb !important;
+  background-color: #007AFF !important;
   color: #fff !important;
 }
 [data-theme="light"] [class*="hover\\:bg-blue-600"]:hover {
-  background-color: #3b82f6 !important;
+  background-color: #0A84FF !important;
 }
 [data-theme="light"] .bg-orange-700 {
-  background-color: #c2410c !important;
+  background-color: #c93400 !important;
   color: #fff !important;
 }
 [data-theme="light"] [class*="hover\\:bg-orange-600"]:hover {
-  background-color: #ea580c !important;
+  background-color: #ff9500 !important;
 }
 [data-theme="light"] .bg-purple-800 {
-  background-color: #7c3aed !important;
+  background-color: #af52de !important;
   color: #fff !important;
 }
 [data-theme="light"] [class*="hover\\:bg-purple-700"]:hover {
-  background-color: #8b5cf6 !important;
+  background-color: #bf5af2 !important;
 }
 [data-theme="light"] [class*="bg-cyan-800"] {
-  background-color: #0891b2 !important;
+  background-color: #32ade6 !important;
 }
 [data-theme="light"] [class*="hover\\:bg-cyan-700"]:hover {
-  background-color: #06b6d4 !important;
+  background-color: #5ac8fa !important;
 }
 
 /* ── Text on accent buttons should stay white ── */
@@ -163,13 +163,13 @@
   color: #f5f3ff !important;
 }
 [data-theme="light"] [class*="text-purple-300"] {
-  color: #7c3aed !important;
+  color: #af52de !important;
 }
 [data-theme="light"] [class*="text-cyan-200"] {
   color: #f0fdfa !important;
 }
 [data-theme="light"] [class*="text-blue-200"] {
-  color: #1d4ed8 !important;
+  color: #007AFF !important;
 }
 [data-theme="light"] [class*="text-red-300"] {
   color: #dc2626 !important;
@@ -208,7 +208,7 @@
   color: #db2777 !important;
 }
 [data-theme="light"] [class*="text-indigo-300"] {
-  color: #4f46e5 !important;
+  color: #5856d6 !important;
 }
 [data-theme="light"] [class*="text-teal-300"] {
   color: #0d9488 !important;
@@ -219,7 +219,7 @@
 
 /* ── Hover overrides for slate action buttons ── */
 [data-theme="light"] [class*="hover\\:bg-slate-600"]:hover {
-  background-color: rgba(195, 185, 165, 0.4) !important;
+  background-color: rgba(0, 0, 0, 0.05) !important;
 }
 
 /* ── Delete button bg-red-900/60 ── */
@@ -261,7 +261,7 @@
 
 /* ── Hover border overrides ── */
 [data-theme="light"] [class*="hover\\:border-slate-600"]:hover {
-  border-color: rgba(180, 170, 150, 0.5) !important;
+  border-color: rgba(0, 0, 0, 0.10) !important;
 }
 
 /* ── Dashboard: XP bar, glass effects for light ── */
@@ -275,7 +275,7 @@
 }
 [data-theme="light"] [class*="bg-slate-800\\/80"],
 [data-theme="light"] [class*="bg-slate-800/80"] {
-  background-color: rgba(200, 190, 170, 0.4) !important;
+  background-color: rgba(0, 0, 0, 0.04) !important;
 }
 
 /* ── ReportHistory & AgentStatusPanel modal backgrounds ── */
@@ -328,22 +328,22 @@
 
 /* ── TerminalPanel: status badge text for light mode readability ── */
 [data-theme="light"] [class*="text-amber-400"] {
-  color: #b45309 !important;
+  color: #c93400 !important;
 }
 [data-theme="light"] [class*="text-purple-400"] {
-  color: #7c3aed !important;
+  color: #af52de !important;
 }
 [data-theme="light"] [class*="text-green-400"] {
-  color: #16a34a !important;
+  color: #248a3d !important;
 }
 [data-theme="light"] [class*="text-slate-400"] {
   color: var(--th-text-secondary) !important;
 }
 [data-theme="light"] [class*="text-blue-400"] {
-  color: #2563eb !important;
+  color: #007AFF !important;
 }
 [data-theme="light"] [class*="text-red-400"] {
-  color: #dc2626 !important;
+  color: #ff3b30 !important;
 }
 
 /* ── TerminalPanel: status badge borders ── */
@@ -404,13 +404,13 @@
 
 /* ── Blue-800 button for resume task ── */
 [data-theme="light"] .bg-blue-800 {
-  background-color: #1d4ed8 !important;
+  background-color: #005EC4 !important;
   color: #fff !important;
 }
 
 /* ── Disabled button: disabled:bg-slate-700 ── */
 [data-theme="light"] [class*="disabled\\:bg-slate-700"]:disabled {
-  background-color: rgba(200, 190, 170, 0.3) !important;
+  background-color: rgba(0, 0, 0, 0.04) !important;
 }
 [data-theme="light"] [class*="disabled\\:text-slate-400"]:disabled {
   color: var(--th-text-muted) !important;
@@ -430,7 +430,7 @@
   background-color: rgba(139, 92, 246, 0.15) !important;
 }
 [data-theme="light"] [class*="text-violet-400"] {
-  color: #7c3aed !important;
+  color: #af52de !important;
 }
 
 /* ── TerminalPanel: hardcoded hex dark backgrounds ── */
@@ -466,70 +466,70 @@
 
 /* ── Skill learning modal / memory unlearn readability (light mode) ── */
 [data-theme="light"] .skills-learn-modal {
-  background-color: rgba(34, 27, 16, 0.42) !important;
+  background-color: rgba(0, 0, 0, 0.25) !important;
 }
 
 [data-theme="light"] .skills-learn-modal-card {
-  background-color: rgba(255, 251, 244, 0.97) !important;
-  border-color: rgba(168, 146, 116, 0.48) !important;
-  box-shadow: 0 24px 52px rgba(28, 20, 10, 0.22) !important;
+  background-color: rgba(255, 255, 255, 0.97) !important;
+  border-color: rgba(0, 0, 0, 0.10) !important;
+  box-shadow: 0 24px 52px rgba(0, 0, 0, 0.12) !important;
 }
 
 [data-theme="light"] .skills-learn-modal-card [class*="text-slate-500"] {
-  color: #5c5247 !important;
+  color: #6e6e73 !important;
 }
 [data-theme="light"] .skills-learn-modal-card [class*="text-slate-400"] {
-  color: #4b433a !important;
+  color: #48484a !important;
 }
 [data-theme="light"] .skills-learn-modal-card [class*="text-slate-300"],
 [data-theme="light"] .skills-learn-modal-card .text-white {
-  color: #201b15 !important;
+  color: #1d1d1f !important;
 }
 
 [data-theme="light"] .skill-history-panel {
-  background-color: rgba(255, 252, 246, 0.86) !important;
-  border-color: rgba(178, 159, 132, 0.44) !important;
+  background-color: rgba(255, 255, 255, 0.86) !important;
+  border-color: rgba(0, 0, 0, 0.08) !important;
 }
 
 [data-theme="light"] .skill-history-panel .skill-history-card {
-  background-color: rgba(255, 253, 248, 0.9) !important;
-  border-color: rgba(188, 168, 142, 0.46) !important;
+  background-color: rgba(255, 255, 255, 0.9) !important;
+  border-color: rgba(0, 0, 0, 0.06) !important;
 }
 
 [data-theme="light"] .skill-history-panel .skill-history-meta {
-  color: #4b433a !important;
+  color: #48484a !important;
 }
 [data-theme="light"] .skill-history-panel .skill-history-time {
-  color: #685f55 !important;
+  color: #636366 !important;
 }
 
 [data-theme="light"] .skills-learn-modal-card .skill-unlearn-btn:not(:disabled),
 [data-theme="light"] .skill-history-panel .skill-unlearn-btn:not(:disabled) {
-  color: #be123c !important;
-  border-color: rgba(190, 24, 93, 0.45) !important;
-  background-color: rgba(244, 63, 94, 0.16) !important;
+  color: #ff3b30 !important;
+  border-color: rgba(255, 59, 48, 0.40) !important;
+  background-color: rgba(255, 59, 48, 0.10) !important;
   font-weight: 700;
 }
 
 [data-theme="light"] .skills-learn-modal-card .skill-unlearn-btn:not(:disabled):hover,
 [data-theme="light"] .skill-history-panel .skill-unlearn-btn:not(:disabled):hover {
-  background-color: rgba(244, 63, 94, 0.24) !important;
+  background-color: rgba(255, 59, 48, 0.18) !important;
 }
 
 [data-theme="light"] .skills-learn-modal-card .skill-unlearn-btn:disabled,
 [data-theme="light"] .skill-history-panel .skill-unlearn-btn:disabled {
-  border-color: rgba(191, 180, 160, 0.45) !important;
-  background-color: rgba(205, 196, 178, 0.22) !important;
-  color: #93897d !important;
+  border-color: rgba(0, 0, 0, 0.08) !important;
+  background-color: rgba(0, 0, 0, 0.03) !important;
+  color: #aeaeb2 !important;
 }
 
 [data-theme="light"] .skill-history-center-card {
-  background-color: rgba(255, 249, 243, 0.98) !important;
-  border-color: rgba(190, 24, 93, 0.36) !important;
+  background-color: rgba(255, 255, 255, 0.98) !important;
+  border-color: rgba(255, 59, 48, 0.30) !important;
 }
 
 [data-theme="light"] .skill-history-center-label {
-  color: #9f1239 !important;
+  color: #ff3b30 !important;
 }
 
 [data-theme="light"] .skills-learn-modal-card .unlearn-hit-text,
@@ -543,85 +543,85 @@
 
 /* ── Custom Skill buttons / modal (light mode) ── */
 [data-theme="light"] .custom-skill-add-btn {
-  background-color: rgba(109, 40, 217, 0.12) !important;
-  border-color: rgba(109, 40, 217, 0.35) !important;
-  color: #5b21b6 !important;
+  background-color: rgba(175, 82, 222, 0.10) !important;
+  border-color: rgba(175, 82, 222, 0.30) !important;
+  color: #af52de !important;
   font-weight: 600;
 }
 [data-theme="light"] .custom-skill-add-btn:hover {
-  background-color: rgba(109, 40, 217, 0.2) !important;
+  background-color: rgba(175, 82, 222, 0.18) !important;
 }
 
 [data-theme="light"] .custom-skill-modal {
-  background-color: rgba(34, 20, 50, 0.42) !important;
+  background-color: rgba(0, 0, 0, 0.25) !important;
 }
 [data-theme="light"] .custom-skill-modal-card {
-  background-color: rgba(255, 251, 248, 0.97) !important;
-  border-color: rgba(139, 92, 246, 0.35) !important;
-  box-shadow: 0 24px 52px rgba(28, 16, 40, 0.22) !important;
+  background-color: rgba(255, 255, 255, 0.97) !important;
+  border-color: rgba(0, 0, 0, 0.10) !important;
+  box-shadow: 0 24px 52px rgba(0, 0, 0, 0.12) !important;
 }
 [data-theme="light"] .custom-skill-modal-card [class*="text-violet-200"],
 [data-theme="light"] .custom-skill-modal-card [class*="text-violet-300"] {
-  color: #5b21b6 !important;
+  color: #af52de !important;
 }
 [data-theme="light"] .custom-skill-modal-card [class*="text-slate-300"],
 [data-theme="light"] .custom-skill-modal-card .text-white {
-  color: #1e1b2e !important;
+  color: #1d1d1f !important;
 }
 [data-theme="light"] .custom-skill-modal-card [class*="text-slate-400"] {
-  color: #4a4260 !important;
+  color: #48484a !important;
 }
 [data-theme="light"] .custom-skill-modal-card [class*="text-slate-500"] {
-  color: #6b6280 !important;
+  color: #636366 !important;
 }
 [data-theme="light"] .custom-skill-modal-card input {
-  background-color: rgba(255, 251, 248, 0.9) !important;
-  border-color: rgba(139, 92, 246, 0.3) !important;
-  color: #1e1b2e !important;
+  background-color: rgba(255, 255, 255, 0.9) !important;
+  border-color: rgba(0, 0, 0, 0.10) !important;
+  color: #1d1d1f !important;
 }
 [data-theme="light"] .custom-skill-modal-card .custom-skill-submit-btn {
-  background-color: rgba(109, 40, 217, 0.15) !important;
-  border-color: rgba(109, 40, 217, 0.45) !important;
-  color: #5b21b6 !important;
+  background-color: rgba(175, 82, 222, 0.12) !important;
+  border-color: rgba(175, 82, 222, 0.40) !important;
+  color: #af52de !important;
   font-weight: 700;
 }
 [data-theme="light"] .custom-skill-modal-card .custom-skill-submit-btn:hover:not(:disabled) {
-  background-color: rgba(109, 40, 217, 0.25) !important;
+  background-color: rgba(175, 82, 222, 0.20) !important;
 }
 [data-theme="light"] .custom-skill-modal-card .custom-skill-submit-btn:disabled {
-  background-color: rgba(180, 170, 195, 0.2) !important;
-  border-color: rgba(180, 170, 195, 0.35) !important;
-  color: #9f96b0 !important;
+  background-color: rgba(0, 0, 0, 0.03) !important;
+  border-color: rgba(0, 0, 0, 0.06) !important;
+  color: #aeaeb2 !important;
 }
 
 /* Custom Skill list cards (light mode) */
 [data-theme="light"] .custom-skill-list {
-  background-color: rgba(139, 92, 246, 0.06) !important;
-  border-color: rgba(139, 92, 246, 0.25) !important;
+  background-color: rgba(175, 82, 222, 0.04) !important;
+  border-color: rgba(175, 82, 222, 0.18) !important;
 }
 [data-theme="light"] .custom-skill-list [class*="text-violet-200"] {
-  color: #5b21b6 !important;
+  color: #af52de !important;
 }
 [data-theme="light"] .custom-skill-list .custom-skill-card {
-  background-color: rgba(255, 251, 248, 0.85) !important;
-  border-color: rgba(139, 92, 246, 0.2) !important;
+  background-color: rgba(255, 255, 255, 0.85) !important;
+  border-color: rgba(0, 0, 0, 0.06) !important;
 }
 [data-theme="light"] .custom-skill-list .custom-skill-card .text-white {
-  color: #1e1b2e !important;
+  color: #1d1d1f !important;
 }
 
 /* Classroom animation overlay (light mode) */
 [data-theme="light"] .classroom-overlay {
-  background-color: rgba(40, 30, 55, 0.5) !important;
+  background-color: rgba(0, 0, 0, 0.35) !important;
 }
 [data-theme="light"] .classroom-scene {
-  background: linear-gradient(180deg, #e8e0f0 0%, #d8d0e5 60%, #f0ecf5 100%) !important;
+  background: linear-gradient(180deg, #f5f5f7 0%, #ebebed 60%, #f5f5f7 100%) !important;
 }
 [data-theme="light"] .classroom-blackboard {
-  background: linear-gradient(145deg, #2d5a4e, #1e4a3e) !important;
+  background: linear-gradient(145deg, #2c2c2e, #1d1d1f) !important;
 }
 [data-theme="light"] .classroom-provider-label {
-  color: #4a4260 !important;
+  color: #48484a !important;
 }
 
 /* ── Selection highlight override for terminal ── */
@@ -673,18 +673,18 @@
   transform: scale(1.08);
 }
 [data-theme="dark"] .theme-toggle-btn {
-  color: #a5b4fc;
+  color: #8e8e93;
 }
 [data-theme="dark"] .theme-toggle-btn:hover {
-  color: #c7d2fe;
-  box-shadow: 0 0 12px rgba(165, 180, 252, 0.2);
+  color: #f5f5f7;
+  box-shadow: 0 0 12px rgba(142, 142, 147, 0.2);
 }
 [data-theme="light"] .theme-toggle-btn {
-  color: #d97706;
+  color: #636366;
 }
 [data-theme="light"] .theme-toggle-btn:hover {
-  color: #b45309;
-  box-shadow: 0 0 12px rgba(245, 158, 11, 0.2);
+  color: #1d1d1f;
+  box-shadow: 0 0 12px rgba(0, 0, 0, 0.08);
 }
 .theme-toggle-icon {
   display: flex;

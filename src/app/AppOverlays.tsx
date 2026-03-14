@@ -5,6 +5,7 @@ import AgentDetail from "../components/AgentDetail";
 import TerminalPanel from "../components/TerminalPanel";
 import TaskReportPopup from "../components/TaskReportPopup";
 import ReportHistory from "../components/ReportHistory";
+import ArtifactsCatalog from "../components/ArtifactsCatalog";
 import AgentStatusPanel from "../components/AgentStatusPanel";
 import OfficeRoomManager from "../components/OfficeRoomManager";
 import type { DecisionInboxItem } from "../components/chat/decision-inbox";
@@ -65,6 +66,8 @@ interface AppOverlaysProps {
   onCloseTaskReport: () => void;
   showReportHistory: boolean;
   onCloseReportHistory: () => void;
+  showArtifactsCatalog: boolean;
+  onCloseArtifactsCatalog: () => void;
   showAgentStatus: boolean;
   onCloseAgentStatus: () => void;
   showRoomManager: boolean;
@@ -112,6 +115,8 @@ export default function AppOverlays({
   onCloseTaskReport,
   showReportHistory,
   onCloseReportHistory,
+  showArtifactsCatalog,
+  onCloseArtifactsCatalog,
   showAgentStatus,
   onCloseAgentStatus,
   showRoomManager,
@@ -202,6 +207,10 @@ export default function AppOverlays({
           uiLanguage={uiLanguage}
           onClose={onCloseReportHistory}
         />
+      )}
+
+      {showArtifactsCatalog && (
+        <ArtifactsCatalog uiLanguage={uiLanguage} onClose={onCloseArtifactsCatalog} />
       )}
 
       {showAgentStatus && <AgentStatusPanel agents={agents} uiLanguage={uiLanguage} onClose={onCloseAgentStatus} />}

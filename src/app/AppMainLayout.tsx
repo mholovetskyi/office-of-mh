@@ -6,6 +6,7 @@ import TaskBoard from "../components/TaskBoard";
 import AgentManager from "../components/AgentManager";
 import SkillsLibrary from "../components/SkillsLibrary";
 import SettingsPanel from "../components/SettingsPanel";
+import EmpireDashboard from "../components/empire/EmpireDashboard";
 import { I18nProvider } from "../i18n";
 import type {
   Agent,
@@ -42,6 +43,7 @@ interface AppMainLayoutLabels {
   roomManagerLabel: string;
   roomManagerDepartments: { id: string; name: string }[];
   reportLabel: string;
+  artifactsCatalogLabel: string;
   tasksPrimaryLabel: string;
   agentStatusLabel: string;
   decisionLabel: string;
@@ -126,6 +128,7 @@ interface AppMainLayoutProps {
   onOpenDecisionInbox: () => void;
   onOpenAgentStatus: () => void;
   onOpenReportHistory: () => void;
+  onOpenArtifactsCatalog: () => void;
   onOpenAnnouncement: () => void;
   onOpenRoomManager: () => void;
   onDismissAutoUpdateNotice: () => Promise<void>;
@@ -187,6 +190,7 @@ export default function AppMainLayout({
   onOpenDecisionInbox,
   onOpenAgentStatus,
   onOpenReportHistory,
+  onOpenArtifactsCatalog,
   onOpenAnnouncement,
   onOpenRoomManager,
   onDismissAutoUpdateNotice,
@@ -383,6 +387,7 @@ export default function AppMainLayout({
             decisionInboxCount={decisionInboxCount}
             agentStatusLabel={labels.agentStatusLabel}
             reportLabel={labels.reportLabel}
+            artifactsCatalogLabel={labels.artifactsCatalogLabel}
             announcementLabel={labels.announcementLabel}
             roomManagerLabel={labels.roomManagerLabel}
             theme={theme}
@@ -392,6 +397,7 @@ export default function AppMainLayout({
             onOpenDecisionInbox={onOpenDecisionInbox}
             onOpenAgentStatus={onOpenAgentStatus}
             onOpenReportHistory={onOpenReportHistory}
+            onOpenArtifactsCatalog={onOpenArtifactsCatalog}
             onOpenAnnouncement={onOpenAnnouncement}
             onOpenRoomManager={onOpenRoomManager}
             officePackControl={
@@ -540,6 +546,8 @@ export default function AppMainLayout({
             )}
 
             {view === "skills" && <SkillsLibrary agents={agents} />}
+
+            {view === "empire" && <EmpireDashboard />}
 
             {view === "settings" && (
               <SettingsPanel

@@ -232,6 +232,11 @@ export function createCliRuntimeTools(deps: CliRuntimeDeps) {
     fs.writeFileSync(promptPath, prompt, "utf8");
 
     const args = buildAgentArgs(provider, model, reasoningLevel);
+    // PicoClaw requires prompt via -m flag (non-interactive mode) instead of stdin
+    const promptViaArgs = provider === "picoclaw";
+    if (promptViaArgs) {
+      args.push("-m", prompt);
+    }
     const logStream = fs.createWriteStream(logPath, { flags: "a" });
     const { safeWrite, safeEnd } = createSafeLogStreamOps(logStream);
     safeWrite(`\n===== task run start ${new Date().toISOString()} | provider=${provider} =====\n`);
@@ -246,10 +251,14 @@ export function createCliRuntimeTools(deps: CliRuntimeDeps) {
     cleanEnv.CI = "1";
     if (!cleanEnv.TERM) cleanEnv.TERM = "dumb";
 
+    // PicoClaw is a native Go binary — spawn without shell to avoid cmd.exe
+    // mangling the -m prompt argument on Windows.  Other CLI providers (claude,
+    // codex, gemini …) may be npm .cmd scripts and still need shell: true.
+    const useShell = process.platform === "win32" && !promptViaArgs;
     const child = spawn(args[0], args.slice(1), {
       cwd: projectPath,
       env: cleanEnv,
-      shell: process.platform === "win32",
+      shell: useShell,
       stdio: ["pipe", "pipe", "pipe"],
       detached: process.platform !== "win32",
       windowsHide: true,
@@ -326,8 +335,10 @@ export function createCliRuntimeTools(deps: CliRuntimeDeps) {
       appendTaskLog(taskId, "error", `Agent spawn failed: ${err.message}`);
     });
 
-    // Deliver prompt via stdin (cross-platform safe)
-    child.stdin?.write(prompt);
+    // Deliver prompt via stdin (cross-platform safe) or skip if already in args
+    if (!promptViaArgs) {
+      child.stdin?.write(prompt);
+    }
     child.stdin?.end();
 
     // Pipe agent output to log file AND broadcast via WebSocket

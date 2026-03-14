@@ -460,6 +460,14 @@ export function startLifecycle(ctx: RuntimeContext): void {
   setTimeout(sweepPendingSubtaskDelegations, 4_000);
   setInterval(sweepPendingSubtaskDelegations, SUBTASK_DELEGATION_SWEEP_MS);
   setTimeout(autoAssignAgentProviders, 4_000);
+
+  // Empire metrics: hourly snapshot of daily KPIs
+  if (typeof (ctx as any).snapshotDailyMetrics === "function") {
+    const snap = (ctx as any).snapshotDailyMetrics as () => void;
+    setTimeout(snap, 10_000);
+    setInterval(snap, 3_600_000);
+  }
+
   const telegramReceiver = startTelegramReceiver({ db });
   const discordReceiver = startDiscordReceiver({ db });
 

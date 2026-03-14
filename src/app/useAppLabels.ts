@@ -128,6 +128,12 @@ export function useAppLabels({
     ja: "レポート",
     zh: "报告",
   })}`;
+  const artifactsCatalogLabel = `📂 ${pickLang(uiLanguage, {
+    ko: "산출물",
+    en: "Artifacts",
+    ja: "成果物",
+    zh: "产出物",
+  })}`;
   const tasksPrimaryLabel = pickLang(uiLanguage, {
     ko: "업무",
     en: "Tasks",
@@ -249,6 +255,7 @@ export function useAppLabels({
     roomManagerLabel,
     roomManagerDepartments,
     reportLabel,
+    artifactsCatalogLabel,
     tasksPrimaryLabel,
     agentStatusLabel,
     decisionLabel,

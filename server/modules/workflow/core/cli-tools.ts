@@ -29,6 +29,10 @@ export function createCliTools(deps: CreateCliToolsDeps) {
 
   const ANSI_ESCAPE_REGEX = /\u001b(?:\[[0-?]*[ -/]*[@-~]|][^\u0007]*(?:\u0007|\u001b\\)|[@-Z\\-_])/g;
   const CLI_SPINNER_LINE_REGEX = /^[\s.·•◦○●◌◍◐◓◑◒◉◎|/\\\-⠁-⣿]+$/u;
+  // PicoClaw noise patterns — banner art, log lines, interactive-mode prompts
+  const PICOCLAW_BANNER_REGEX = /[═╗╔╚╝║█▓▒░╬╣╠╩╦╟╢╤╧╨╥]/;
+  const PICOCLAW_LOG_REGEX = /^\d{4}\/\d{2}\/\d{2}\s+\d{2}:\d{2}:\d{2}\s+\[/;
+  const PICOCLAW_INTERACTIVE_REGEX = /^🦞\s+(Interactive mode|You:)|^Goodbye!$/;
   const cliOutputDedupCache = new Map<string, { normalized: string; ts: number }>();
 
   function withCliPathFallback(pathValue: string | undefined): string {
@@ -94,6 +98,11 @@ export function createCliTools(deps: CreateCliToolsDeps) {
         if (model) args.push("-m", model);
         return args;
       }
+      case "picoclaw": {
+        const args = ["picoclaw", "agent"];
+        if (model) args.push("--model", model);
+        return args;
+      }
       case "opencode": {
         const args = ["opencode", "run"];
         if (model) args.push("-m", model);
@@ -144,6 +153,10 @@ export function createCliTools(deps: CreateCliToolsDeps) {
         if (!trimmed) return true;
         if (/^reading prompt from stdin\.{0,3}$/i.test(trimmed)) return false;
         if (CLI_SPINNER_LINE_REGEX.test(trimmed)) return false;
+        // PicoClaw noise: ASCII banner art, timestamped log lines, interactive prompts
+        if (PICOCLAW_BANNER_REGEX.test(trimmed)) return false;
+        if (PICOCLAW_LOG_REGEX.test(trimmed)) return false;
+        if (PICOCLAW_INTERACTIVE_REGEX.test(trimmed)) return false;
         return true;
       })
       .join("\n")
@@ -152,6 +165,42 @@ export function createCliTools(deps: CreateCliToolsDeps) {
 
   function hasStructuredJsonLines(raw: string): boolean {
     return raw.split(/\r?\n/).some((line) => line.trim().startsWith("{"));
+  }
+
+  /**
+   * Extract clean response text from PicoClaw raw output.
+   * Strips banner, log lines, and interactive prompts; keeps only the 🦞-prefixed
+   * answer (with the emoji removed) or any remaining clean text.
+   */
+  function extractPicoClawResponse(raw: string): string {
+    const cleaned = raw
+      .replace(ANSI_ESCAPE_REGEX, "")
+      .replace(/\r\n/g, "\n")
+      .replace(/\r/g, "\n");
+    const lines = cleaned.split("\n");
+    const responseLines: string[] = [];
+    let inResponse = false;
+    for (const line of lines) {
+      const trimmed = line.trim();
+      // The actual answer starts with "🦞 " — capture everything after the emoji
+      if (trimmed.startsWith("🦞 ") && !PICOCLAW_INTERACTIVE_REGEX.test(trimmed)) {
+        inResponse = true;
+        responseLines.push(trimmed.replace(/^🦞\s*/, ""));
+        continue;
+      }
+      // Once in the response block, keep subsequent non-noise lines
+      if (inResponse) {
+        if (PICOCLAW_BANNER_REGEX.test(trimmed)) continue;
+        if (PICOCLAW_LOG_REGEX.test(trimmed)) continue;
+        if (PICOCLAW_INTERACTIVE_REGEX.test(trimmed)) continue;
+        if (!trimmed) {
+          responseLines.push("");
+          continue;
+        }
+        responseLines.push(trimmed);
+      }
+    }
+    return responseLines.join("\n").replace(/\n{3,}/g, "\n\n").trim();
   }
 
   return {
@@ -164,5 +213,6 @@ export function createCliTools(deps: CreateCliToolsDeps) {
     clearCliOutputDedup,
     normalizeStreamChunk,
     hasStructuredJsonLines,
+    extractPicoClawResponse,
   };
 }

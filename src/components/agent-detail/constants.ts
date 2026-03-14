@@ -48,6 +48,7 @@ export const CLI_LABELS: Record<string, string> = {
   gemini: "Gemini CLI",
   opencode: "OpenCode",
   kimi: "Kimi Code",
+  picoclaw: "PicoClaw",
   copilot: "GitHub Copilot",
   antigravity: "Antigravity",
   api: "API Provider",

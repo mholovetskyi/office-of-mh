@@ -280,6 +280,19 @@ export function registerOpsSettingsStatsRoutes(ctx: RuntimeContext): void {
       )
       .all();
 
+    // Empire: cost & efficiency summary
+    const todayStart = new Date(new Date().toISOString().slice(0, 10) + "T00:00:00Z").getTime();
+    const weekStart = todayStart - 6 * 86_400_000;
+    const costToday = (db.prepare(
+      "SELECT COALESCE(SUM(actual_cost_usd), 0) AS c FROM tasks WHERE status = 'done' AND completed_at >= ?",
+    ).get(todayStart) as { c: number }).c;
+    const costWeek = (db.prepare(
+      "SELECT COALESCE(SUM(actual_cost_usd), 0) AS c FROM tasks WHERE status = 'done' AND completed_at >= ?",
+    ).get(weekStart) as { c: number }).c;
+    const avgDuration = (db.prepare(
+      "SELECT COALESCE(AVG(execution_duration_ms), 0) AS d FROM tasks WHERE status = 'done' AND execution_duration_ms > 0",
+    ).get() as { d: number }).d;
+
     res.json({
       stats: {
         tasks: {
@@ -301,6 +314,12 @@ export function registerOpsSettingsStatsRoutes(ctx: RuntimeContext): void {
         top_agents: topAgents,
         tasks_by_department: tasksByDept,
         recent_activity: recentActivity,
+        empire: {
+          cost_today_usd: Math.round(costToday * 1000) / 1000,
+          cost_week_usd: Math.round(costWeek * 1000) / 1000,
+          avg_task_duration_ms: Math.round(avgDuration),
+          agent_utilization_pct: totalAgents > 0 ? Math.round((workingAgents / totalAgents) * 100) : 0,
+        },
       },
     });
   });

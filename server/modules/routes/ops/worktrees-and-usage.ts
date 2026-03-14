@@ -334,7 +334,7 @@ export function registerWorktreeAndUsageRoutes(ctx: RuntimeContext): {
   }
 
   async function refreshCliUsageData(): Promise<Record<string, CliUsageEntry>> {
-    const providers = ["claude", "codex", "gemini", "copilot", "antigravity"];
+    const providers = ["claude", "codex", "gemini", "kimi", "picoclaw", "copilot", "antigravity"];
     const usage: Record<string, CliUsageEntry> = {};
 
     const fetchMap: Record<string, () => Promise<CliUsageEntry>> = {
@@ -357,7 +357,8 @@ export function registerWorktreeAndUsageRoutes(ctx: RuntimeContext): {
       if (fetcher) {
         usage[p] = await fetcher();
       } else {
-        usage[p] = { windows: [], error: "not_implemented" };
+        // Provider is authenticated but has no usage-data fetcher (e.g. kimi, picoclaw)
+        usage[p] = { windows: [] };
       }
     });
 

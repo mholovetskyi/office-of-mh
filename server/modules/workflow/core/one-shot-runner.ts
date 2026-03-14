@@ -200,6 +200,12 @@ export function createOneShotRunner(deps: CreateOneShotRunnerDeps) {
             : modelConfig[provider]?.reasoningLevel || undefined;
         const args = buildAgentArgs(provider, model, reasoningLevel, { noTools });
 
+        // PicoClaw requires prompt via -m flag (non-interactive mode) instead of stdin
+        const promptViaArgs = provider === "picoclaw";
+        if (promptViaArgs) {
+          args.push("-m", prompt);
+        }
+
         await new Promise<void>((resolve, reject) => {
           const cleanEnv = { ...process.env };
           delete cleanEnv.CLAUDECODE;
@@ -210,10 +216,13 @@ export function createOneShotRunner(deps: CreateOneShotRunnerDeps) {
           cleanEnv.CI = "1";
           if (!cleanEnv.TERM) cleanEnv.TERM = "dumb";
 
+          // PicoClaw is a native Go binary — spawn without shell to avoid cmd.exe
+          // mangling the -m prompt argument on Windows.
+          const useShell = process.platform === "win32" && !promptViaArgs;
           const child = spawn(args[0], args.slice(1), {
             cwd: projectPath,
             env: cleanEnv,
-            shell: process.platform === "win32",
+            shell: useShell,
             stdio: ["pipe", "pipe", "pipe"],
             detached: false,
             windowsHide: true,
@@ -256,7 +265,9 @@ export function createOneShotRunner(deps: CreateOneShotRunnerDeps) {
           child.stderr?.on("data", activeStderrListener);
           child.on("close", activeCloseListener);
 
-          child.stdin?.write(prompt);
+          if (!promptViaArgs) {
+            child.stdin?.write(prompt);
+          }
           child.stdin?.end();
         });
       }
@@ -317,6 +328,13 @@ export function createOneShotRunner(deps: CreateOneShotRunnerDeps) {
 
     const normalized = normalizeConversationReply(rawOutput);
     if (normalized) return { text: normalized };
+
+    // PicoClaw produces plain text (not JSON) — return the clean output directly
+    // instead of clipping to 320 chars via the rough fallback below.
+    if (provider === "picoclaw") {
+      const text = rawOutput.replace(/\n{3,}/g, "\n\n").trim();
+      if (text) return { text };
+    }
 
     const pretty = prettyStreamJson(rawOutput);
     const roughSource = pretty.trim() || hasStructuredJsonLines(rawOutput) ? pretty : rawOutput;

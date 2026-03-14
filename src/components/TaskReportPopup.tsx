@@ -359,7 +359,7 @@ export default function TaskReportPopup({ report, agents, departments, uiLanguag
         <div className="flex items-center justify-between border-b border-slate-700/50 px-6 py-4">
           <div className="min-w-0">
             <div className="mb-1 flex items-center gap-2">
-              <span className="text-xl">&#x1F4CB;</span>
+              <span className="text-xl">📋</span>
               <h2 className="truncate text-lg font-bold text-white">
                 {t({
                   ko: "작업 완료 보고서",
@@ -376,7 +376,7 @@ export default function TaskReportPopup({ report, agents, departments, uiLanguag
             onClick={onClose}
             className="flex h-8 w-8 items-center justify-center rounded-lg text-slate-400 transition hover:bg-slate-800 hover:text-white"
           >
-            &#x2715;
+            ✕
           </button>
         </div>
 

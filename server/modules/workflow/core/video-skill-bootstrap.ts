@@ -8,7 +8,7 @@ type DbLike = {
   };
 };
 
-type InstallableProvider = "claude" | "codex" | "gemini" | "opencode" | "kimi" | "copilot" | "antigravity";
+type InstallableProvider = "claude" | "codex" | "gemini" | "opencode" | "kimi" | "picoclaw" | "copilot" | "antigravity";
 
 const REMOTION_SKILL_REPO = "remotion-dev/skills";
 const REMOTION_SKILL_ID = "remotion-best-practices";
@@ -24,6 +24,7 @@ const INSTALL_AGENT_BY_PROVIDER: Record<InstallableProvider, string> = {
   gemini: "gemini-cli",
   opencode: "opencode",
   kimi: "kimi-code",
+  picoclaw: "picoclaw",
   copilot: "github-copilot",
   antigravity: "antigravity",
 };
@@ -43,6 +44,7 @@ function isInstallableProvider(provider: string): provider is InstallableProvide
     provider === "gemini" ||
     provider === "opencode" ||
     provider === "kimi" ||
+    provider === "picoclaw" ||
     provider === "copilot" ||
     provider === "antigravity"
   );

@@ -9,6 +9,8 @@ import { registerTaskTerminalRoutes } from "./ops/terminal/routes.ts";
 import { registerCustomSkillRoutes } from "./ops/custom-skills.ts";
 import { registerWorktreeAndUsageRoutes } from "./ops/worktrees-and-usage.ts";
 import { registerTaskReportRoutes } from "./ops/task-reports/routes.ts";
+import { registerArtifactRoutes } from "./ops/artifacts/routes.ts";
+import { registerEmpireMetricsRoutes } from "./ops/empire-metrics.ts";
 import { registerModelRoutes } from "./ops/models-routes.ts";
 import { registerOAuthRoutes } from "./ops/oauth/routes.ts";
 import { registerSkillRoutes } from "./ops/skills/routes.ts";
@@ -233,6 +235,8 @@ export function registerRoutesPartC(ctx: RuntimeContext): RouteOpsExports {
   });
 
   registerTaskReportRoutes(__ctx);
+  registerArtifactRoutes(__ctx);
+  registerEmpireMetricsRoutes(__ctx);
 
   return {
     prettyStreamJson,

@@ -4,60 +4,60 @@ import type { MeetingReviewDecision } from "../../types";
 import type { RoomTheme } from "./model";
 
 const OFFICE_PASTEL_LIGHT = {
-  creamWhite: 0xf8f3ec,
-  creamDeep: 0xebdfcf,
-  softMint: 0xbfded5,
-  softMintDeep: 0x8fbcb0,
-  dustyRose: 0xd5a5ae,
-  dustyRoseDeep: 0xb67d89,
-  warmSand: 0xd6b996,
-  warmWood: 0xb8906d,
-  cocoa: 0x6f4d3a,
-  ink: 0x2f2530,
-  slate: 0x586378,
+  creamWhite: 0xf5f5f7,
+  creamDeep: 0xebebed,
+  softMint: 0xd1d1d6,
+  softMintDeep: 0xaeaeb2,
+  dustyRose: 0xc7c7cc,
+  dustyRoseDeep: 0x8e8e93,
+  warmSand: 0xe5e5ea,
+  warmWood: 0xd1d1d6,
+  cocoa: 0x636366,
+  ink: 0x1d1d1f,
+  slate: 0x6e6e73,
 };
 
-/* ── Dark (late-night coding session) palette ── */
+/* ── Dark (Apple-inspired) palette ── */
 const OFFICE_PASTEL_DARK = {
-  creamWhite: 0x0e1020,
-  creamDeep: 0x0c0e1e,
-  softMint: 0x122030,
-  softMintDeep: 0x0e1a28,
-  dustyRose: 0x201020,
-  dustyRoseDeep: 0x1a0c1a,
-  warmSand: 0x1a1810,
-  warmWood: 0x16130c,
-  cocoa: 0x140f08,
-  ink: 0xc8cee0,
-  slate: 0x7888a8,
+  creamWhite: 0x000000,
+  creamDeep: 0x0a0a0a,
+  softMint: 0x1c1c1e,
+  softMintDeep: 0x141416,
+  dustyRose: 0x1c1c1e,
+  dustyRoseDeep: 0x141416,
+  warmSand: 0x1c1c1e,
+  warmWood: 0x141416,
+  cocoa: 0x0a0a0a,
+  ink: 0xf5f5f7,
+  slate: 0x8e8e93,
 };
 
 let OFFICE_PASTEL = OFFICE_PASTEL_LIGHT;
 
 const DEFAULT_CEO_THEME_LIGHT: RoomTheme = {
-  floor1: 0xe5d9b9,
-  floor2: 0xdfd0a8,
-  wall: 0x998243,
-  accent: 0xa77d0c,
+  floor1: 0xf5f5f7,
+  floor2: 0xebebed,
+  wall: 0x636366,
+  accent: 0x007aff,
 };
 const DEFAULT_CEO_THEME_DARK: RoomTheme = {
-  floor1: 0x101020,
-  floor2: 0x0e0e1c,
-  wall: 0x2a2450,
-  accent: 0x584818,
+  floor1: 0x0a0a0a,
+  floor2: 0x000000,
+  wall: 0x2c2c2e,
+  accent: 0x0a84ff,
 };
 
 const DEFAULT_BREAK_THEME_LIGHT: RoomTheme = {
-  floor1: 0xf7e2b7,
-  floor2: 0xf6dead,
-  wall: 0xa99c83,
-  accent: 0xf0c878,
+  floor1: 0xf5f5f7,
+  floor2: 0xe5e5ea,
+  wall: 0x8e8e93,
+  accent: 0x30d158,
 };
 const DEFAULT_BREAK_THEME_DARK: RoomTheme = {
-  floor1: 0x141210,
-  floor2: 0x10100e,
-  wall: 0x302a20,
-  accent: 0x4a3c18,
+  floor1: 0x0a0a0a,
+  floor2: 0x000000,
+  wall: 0x2c2c2e,
+  accent: 0x30d158,
 };
 
 let DEFAULT_CEO_THEME = DEFAULT_CEO_THEME_LIGHT;
@@ -67,10 +67,10 @@ type SupportedLocale = UiLanguage;
 
 const LOCALE_TEXT = {
   ceoOffice: {
-    ko: "CEO 오피스",
-    en: "CEO OFFICE",
-    ja: "CEOオフィス",
-    zh: "CEO办公室",
+    ko: "Mykola 오피스",
+    en: "MYKOLA'S OFFICE",
+    ja: "Mykolaオフィス",
+    zh: "Mykola办公室",
   },
   collabTable: {
     ko: "6인 협업 테이블",
@@ -83,10 +83,10 @@ const LOCALE_TEXT = {
   statsProgress: { ko: "진행", en: "In Progress", ja: "進行", zh: "进行中" },
   statsDone: { ko: "완료", en: "Done", ja: "完了", zh: "已完成" },
   hint: {
-    ko: "WASD/방향키/가상패드: CEO 이동  |  Enter: 상호작용",
-    en: "WASD/Arrow/Virtual Pad: CEO Move  |  Enter: Interact",
-    ja: "WASD/矢印キー/仮想パッド: CEO移動  |  Enter: 操作",
-    zh: "WASD/方向键/虚拟手柄: CEO移动  |  Enter: 交互",
+    ko: "WASD/방향키/가상패드: Mykola 이동  |  Enter: 상호작용",
+    en: "WASD/Arrow/Virtual Pad: Move Mykola  |  Enter: Interact",
+    ja: "WASD/矢印キー/仮想パッド: Mykola移動  |  Enter: 操作",
+    zh: "WASD/方向键/虚拟手柄: Mykola移动  |  Enter: 交互",
   },
   mobileEnter: {
     ko: "Enter",
@@ -259,22 +259,22 @@ const BREAK_CHAT_MESSAGES: Record<SupportedLocale, string[]> = {
     "집에 가고 싶다~",
   ],
   en: [
-    "One more cup of coffee~",
-    "What should we eat for lunch?",
-    "So sleepy...",
-    "Any weekend plans?",
-    "This project is tough lol",
-    "Cafe latte wins!",
-    "Nice weather today~",
-    "I hate overtime...",
-    "Craving something tasty",
-    "Let's take a short break~",
-    "LOL",
+    "Training run finished, results look good!",
+    "Edmonton weather is wild today...",
+    "Who's up for a hackathon?",
+    "Just deployed a new PicoClaw instance 🚀",
+    "Token limits are a state of mind",
+    "Context window goes brrrr",
+    "One more coffee before the demo~",
+    "This prompt needs more chain-of-thought",
+    "The latency is *chef's kiss*",
+    "Community meetup tonight!",
+    "Fine-tuning is an art form",
+    "Mykola approved the PR 🎉",
     "Snacks are here!",
     "5 more minutes~",
-    "Let's go, fighting!",
+    "Let's ship it!",
     "Recharging energy...",
-    "I want to go home~",
   ],
   ja: [
     "コーヒーもう一杯~",

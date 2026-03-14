@@ -56,6 +56,16 @@ export function CliKimiLogo() {
   );
 }
 
+export function CliPicoClawLogo() {
+  return (
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+      <rect x="2" y="2" width="20" height="20" rx="4" fill="#06B6D4" />
+      <path d="M7 8l5 4-5 4" stroke="#fff" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
+      <line x1="14" y1="16" x2="18" y2="16" stroke="#fff" strokeWidth="2.5" strokeLinecap="round" />
+    </svg>
+  );
+}
+
 export function GitHubCopilotLogo({ className }: { className?: string }) {
   return (
     <svg className={className || "w-5 h-5"} viewBox="0 0 24 24" fill="currentColor">

@@ -285,12 +285,13 @@ export function localizeAuditStatus(status: string, t: TFunction): string {
   return status;
 }
 
-export const LEARN_PROVIDER_ORDER: SkillLearnProvider[] = ["claude", "codex", "gemini", "opencode", "kimi"];
+export const LEARN_PROVIDER_ORDER: SkillLearnProvider[] = ["claude", "codex", "gemini", "opencode", "kimi", "picoclaw"];
 export const LEARNED_PROVIDER_ORDER: SkillHistoryProvider[] = [
   "claude",
   "codex",
   "gemini",
   "opencode",
+  "picoclaw",
   "copilot",
   "antigravity",
   "api",
@@ -317,6 +318,7 @@ export function providerLabel(provider: SkillLearnProvider): string {
   if (provider === "codex") return "Codex";
   if (provider === "gemini") return "Gemini";
   if (provider === "kimi") return "Kimi Code";
+  if (provider === "picoclaw") return "PicoClaw";
   return "OpenCode";
 }
 
@@ -326,6 +328,7 @@ export function learnedProviderLabel(provider: SkillHistoryProvider): string {
   if (provider === "gemini") return "Gemini CLI";
   if (provider === "opencode") return "OpenCode";
   if (provider === "kimi") return "Kimi Code";
+  if (provider === "picoclaw") return "PicoClaw";
   if (provider === "copilot") return "GitHub Copilot";
   if (provider === "antigravity") return "Antigravity";
   return "API Provider";
@@ -378,6 +381,7 @@ export function cliProviderIcon(provider: SkillHistoryProvider) {
   if (provider === "codex") return <CliCodexLogo />;
   if (provider === "gemini") return <CliGeminiLogo />;
   if (provider === "kimi") return <CliKimiLogo />;
+  if (provider === "picoclaw") return <span className="text-[11px] text-slate-200">🐾</span>;
   if (provider === "opencode") return <span className="text-[11px] text-slate-200">⚪</span>;
   if (provider === "copilot") return <span className="text-[11px] text-slate-200">🚀</span>;
   if (provider === "antigravity") return <span className="text-[11px] text-slate-200">🌌</span>;

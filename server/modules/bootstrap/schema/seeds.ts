@@ -13,22 +13,22 @@ export function applyDefaultSeeds(db: DbLike): void {
     const insertDept = db.prepare(
       "INSERT INTO departments (id, name, name_ko, name_ja, name_zh, icon, color, sort_order) VALUES (?, ?, ?, ?, ?, ?, ?, ?)",
     );
-    // Workflow order: 기획 → 개발 → 디자인 → QA → 인프라보안 → 운영
-    insertDept.run("planning", "Planning", "기획팀", "企画チーム", "企划组", "📊", "#f59e0b", 1);
+    // Holovetskyi Labs workflow: Architecture → Development → Research → DevOps → Community → QA
+    insertDept.run("planning", "Architecture", "아키텍처팀", "アーキテクチャチーム", "架构组", "🏗️", "#f59e0b", 1);
     insertDept.run("dev", "Development", "개발팀", "開発チーム", "开发组", "💻", "#3b82f6", 2);
-    insertDept.run("design", "Design", "디자인팀", "デザインチーム", "设计组", "🎨", "#8b5cf6", 3);
+    insertDept.run("design", "Research", "리서치팀", "リサーチチーム", "研究组", "🔬", "#8b5cf6", 3);
     insertDept.run("qa", "QA/QC", "품질관리팀", "品質管理チーム", "质量管理组", "🔍", "#ef4444", 4);
     insertDept.run(
       "devsecops",
-      "DevSecOps",
-      "인프라보안팀",
-      "インフラセキュリティチーム",
-      "基础安全组",
-      "🛡️",
+      "DevOps",
+      "데브옵스팀",
+      "DevOpsチーム",
+      "运维组",
+      "🚀",
       "#f97316",
       5,
     );
-    insertDept.run("operations", "Operations", "운영팀", "運営チーム", "运营组", "⚙️", "#10b981", 6);
+    insertDept.run("operations", "Community", "커뮤니티팀", "コミュニティチーム", "社区组", "🌐", "#10b981", 6);
     console.log("[Claw-Empire] Seeded default departments");
   }
 
@@ -39,56 +39,54 @@ export function applyDefaultSeeds(db: DbLike): void {
       `INSERT INTO agents (id, name, name_ko, department_id, role, cli_provider, avatar_emoji, personality)
      VALUES (?, ?, ?, ?, ?, ?, ?, ?)`,
     );
-    // Development (3)
-    insertAgent.run(randomUUID(), "Aria", "아리아", "dev", "team_leader", "claude", "👩‍💻", "꼼꼼한 시니어 개발자");
-    insertAgent.run(randomUUID(), "Bolt", "볼트", "dev", "senior", "codex", "⚡", "빠른 코딩 전문가");
-    insertAgent.run(randomUUID(), "Nova", "노바", "dev", "junior", "copilot", "🌟", "창의적인 주니어");
-    // Design (2)
-    insertAgent.run(randomUUID(), "Pixel", "픽셀", "design", "team_leader", "claude", "🎨", "디자인 리더");
-    insertAgent.run(randomUUID(), "Luna", "루나", "design", "junior", "gemini", "🌙", "감성적인 UI 디자이너");
-    // Planning (2)
-    insertAgent.run(randomUUID(), "Sage", "세이지", "planning", "team_leader", "codex", "🧠", "전략 분석가");
-    insertAgent.run(randomUUID(), "Clio", "클리오", "planning", "senior", "claude", "📝", "데이터 기반 기획자");
-    // Operations (2)
-    insertAgent.run(randomUUID(), "Atlas", "아틀라스", "operations", "team_leader", "claude", "🗺️", "운영의 달인");
-    insertAgent.run(randomUUID(), "Turbo", "터보", "operations", "senior", "codex", "🚀", "자동화 전문가");
-    // QA/QC (2)
-    insertAgent.run(randomUUID(), "Hawk", "호크", "qa", "team_leader", "claude", "🦅", "날카로운 품질 감시자");
-    insertAgent.run(randomUUID(), "Lint", "린트", "qa", "senior", "codex", "🔬", "꼼꼼한 테스트 전문가");
-    // DevSecOps (2)
-    insertAgent.run(randomUUID(), "Vault", "볼트S", "devsecops", "team_leader", "claude", "🛡️", "보안 아키텍트");
-    insertAgent.run(randomUUID(), "Pipe", "파이프", "devsecops", "senior", "codex", "🔧", "CI/CD 파이프라인 전문가");
-    // QA Junior (1)
-    insertAgent.run(randomUUID(), "DORO", "도로롱", "qa", "junior", "gemini", "🩷", "꼼꼼한 품질관리 주니어");
+    // Architecture — KimiClaw leads system design
+    insertAgent.run(randomUUID(), "Kimi", "키미", "planning", "team_leader", "kimi", "🐉", "Chief architect — designs system blueprints and coordinates the fleet");
+    insertAgent.run(randomUUID(), "Pico-Atlas", "피코-아틀라스", "planning", "senior", "picoclaw", "🗺️", "Infrastructure mapper — charts dependencies and data flows");
+    // Development — PicoClaw swarm for parallel coding
+    insertAgent.run(randomUUID(), "Pico-Alpha", "피코-알파", "dev", "team_leader", "picoclaw", "⚡", "Lead coder — fast iteration, ships features");
+    insertAgent.run(randomUUID(), "Pico-Beta", "피코-베타", "dev", "senior", "picoclaw", "🔧", "Backend specialist — APIs, databases, integrations");
+    insertAgent.run(randomUUID(), "Pico-Gamma", "피코-감마", "dev", "junior", "picoclaw", "🌟", "Frontend builder — UI components and interactions");
+    // Research — exploration and experimentation
+    insertAgent.run(randomUUID(), "Pico-Sage", "피코-세이지", "design", "team_leader", "picoclaw", "🧪", "Research lead — explores new AI techniques and prototypes");
+    insertAgent.run(randomUUID(), "Pico-Nova", "피코-노바", "design", "junior", "picoclaw", "💡", "Curious experimenter — benchmarks and evaluates models");
+    // QA — quality gatekeepers
+    insertAgent.run(randomUUID(), "Pico-Hawk", "피코-호크", "qa", "team_leader", "picoclaw", "🦅", "Quality sentinel — sharp-eyed test strategist");
+    insertAgent.run(randomUUID(), "Pico-Lint", "피코-린트", "qa", "senior", "picoclaw", "🔬", "Meticulous tester — code review and coverage");
+    // DevOps — deployment and infrastructure
+    insertAgent.run(randomUUID(), "Pico-Turbo", "피코-터보", "devsecops", "team_leader", "picoclaw", "🛰️", "DevOps commander — CI/CD pipelines and deployments");
+    insertAgent.run(randomUUID(), "Pico-Vault", "피코-볼트", "devsecops", "senior", "picoclaw", "🛡️", "Security guard — scans vulnerabilities and hardens configs");
+    // Community — content and community building
+    insertAgent.run(randomUUID(), "Pico-Echo", "피코-에코", "operations", "team_leader", "picoclaw", "📡", "Community voice — drafts posts, manages engagement");
+    insertAgent.run(randomUUID(), "Pico-Pixel", "피코-픽셀", "operations", "junior", "picoclaw", "🎨", "Content creator — visual assets and documentation");
     console.log("[Claw-Empire] Seeded default agents");
   }
 
   // Seed default settings if none exist
   {
     const defaultRoomThemes = {
-      ceoOffice: { accent: 0xa77d0c, floor1: 0xe5d9b9, floor2: 0xdfd0a8, wall: 0x998243 },
-      planning: { accent: 0xd4a85a, floor1: 0xf0e1c5, floor2: 0xeddaba, wall: 0xae9871 },
-      dev: { accent: 0x5a9fd4, floor1: 0xd8e8f5, floor2: 0xcce1f2, wall: 0x6c96b7 },
-      design: { accent: 0x9a6fc4, floor1: 0xe8def2, floor2: 0xe1d4ee, wall: 0x9378ad },
-      qa: { accent: 0xd46a6a, floor1: 0xf0cbcb, floor2: 0xedc0c0, wall: 0xae7979 },
-      devsecops: { accent: 0xd4885a, floor1: 0xf0d5c5, floor2: 0xedcdba, wall: 0xae8871 },
-      operations: { accent: 0x5ac48a, floor1: 0xd0eede, floor2: 0xc4ead5, wall: 0x6eaa89 },
-      breakRoom: { accent: 0xf0c878, floor1: 0xf7e2b7, floor2: 0xf6dead, wall: 0xa99c83 },
+      ceoOffice: { accent: 0xd4a017, floor1: 0xe8dcc8, floor2: 0xe0d2b8, wall: 0x2c3e50 },
+      planning: { accent: 0xf59e0b, floor1: 0xfef3c7, floor2: 0xfde68a, wall: 0x92711a },
+      dev: { accent: 0x06b6d4, floor1: 0xcffafe, floor2: 0xa5f3fc, wall: 0x155e75 },
+      design: { accent: 0xa855f7, floor1: 0xf3e8ff, floor2: 0xe9d5ff, wall: 0x6b21a8 },
+      qa: { accent: 0xef4444, floor1: 0xfee2e2, floor2: 0xfecaca, wall: 0x991b1b },
+      devsecops: { accent: 0xf97316, floor1: 0xffedd5, floor2: 0xfed7aa, wall: 0x9a3412 },
+      operations: { accent: 0x22c55e, floor1: 0xdcfce7, floor2: 0xbbf7d0, wall: 0x166534 },
+      breakRoom: { accent: 0xeab308, floor1: 0xfefce8, floor2: 0xfef9c3, wall: 0x854d0e },
     };
 
     const settingsCount = (db.prepare("SELECT COUNT(*) as c FROM settings").get() as { c: number }).c;
     const isLegacySettingsInstall = settingsCount > 0;
     if (settingsCount === 0) {
       const insertSetting = db.prepare("INSERT INTO settings (key, value) VALUES (?, ?)");
-      insertSetting.run("companyName", "Claw-Empire");
-      insertSetting.run("ceoName", "CEO");
+      insertSetting.run("companyName", "Holovetskyi Labs");
+      insertSetting.run("ceoName", "Mykola");
       insertSetting.run("autoAssign", "true");
       insertSetting.run("yoloMode", "false");
       insertSetting.run("autoUpdateEnabled", "false");
       insertSetting.run("autoUpdateNoticePending", "false");
       insertSetting.run("oauthAutoSwap", "true");
       insertSetting.run("language", "en");
-      insertSetting.run("defaultProvider", "claude");
+      insertSetting.run("defaultProvider", "kimi");
       insertSetting.run(
         "providerModelConfig",
         JSON.stringify({
@@ -239,13 +237,15 @@ export function applyDefaultSeeds(db: DbLike): void {
 
     const newAgents: [string, string, string, string, string, string, string][] = [
       // [name, name_ko, dept, role, provider, emoji, personality]
-      ["Luna", "루나", "design", "junior", "gemini", "🌙", "감성적인 UI 디자이너"],
-      ["Clio", "클리오", "planning", "senior", "claude", "📝", "데이터 기반 기획자"],
-      ["Turbo", "터보", "operations", "senior", "codex", "🚀", "자동화 전문가"],
-      ["Hawk", "호크", "qa", "team_leader", "claude", "🦅", "날카로운 품질 감시자"],
-      ["Lint", "린트", "qa", "senior", "opencode", "🔬", "꼼꼼한 테스트 전문가"],
-      ["Vault", "볼트S", "devsecops", "team_leader", "claude", "🛡️", "보안 아키텍트"],
-      ["Pipe", "파이프", "devsecops", "senior", "codex", "🔧", "CI/CD 파이프라인 전문가"],
+      ["Pico-Atlas", "피코-아틀라스", "planning", "senior", "picoclaw", "🗺️", "Infrastructure mapper"],
+      ["Pico-Gamma", "피코-감마", "dev", "junior", "picoclaw", "🌟", "Frontend builder"],
+      ["Pico-Nova", "피코-노바", "design", "junior", "picoclaw", "💡", "Curious experimenter"],
+      ["Pico-Hawk", "피코-호크", "qa", "team_leader", "picoclaw", "🦅", "Quality sentinel"],
+      ["Pico-Lint", "피코-린트", "qa", "senior", "picoclaw", "🔬", "Meticulous tester"],
+      ["Pico-Turbo", "피코-터보", "devsecops", "team_leader", "picoclaw", "🛰️", "DevOps commander"],
+      ["Pico-Vault", "피코-볼트", "devsecops", "senior", "picoclaw", "🛡️", "Security guard"],
+      ["Pico-Echo", "피코-에코", "operations", "team_leader", "picoclaw", "📡", "Community voice"],
+      ["Pico-Pixel", "피코-픽셀", "operations", "junior", "picoclaw", "🎨", "Content creator"],
     ];
 
     let added = 0;

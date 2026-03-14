@@ -209,6 +209,15 @@ export function createUsageCliTools(deps: CreateUsageCliToolsDeps) {
       },
     },
     {
+      name: "picoclaw",
+      authHint: "Run: picoclaw onboard",
+      checkAuth: () => {
+        const home = os.homedir();
+        if (fileExistsNonEmpty(path.join(home, ".picoclaw", "config.json"))) return true;
+        return false;
+      },
+    },
+    {
       name: "opencode",
       authHint: "Run: opencode auth",
       checkAuth: () => {

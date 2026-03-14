@@ -138,6 +138,57 @@ export function applyTaskSchemaMigrations(db: DbLike): void {
   migrateLegacyTasksStatusSchema(db);
   repairLegacyTaskForeignKeys(db);
   ensureMessagesIdempotencySchema(db);
+  applyEmpireMetricsMigrations(db);
+}
+
+// ── Empire Command Center: cost tracking & analytics ─────────────────────────
+function applyEmpireMetricsMigrations(db: DbLike): void {
+  // Task cost & execution tracking
+  for (const col of [
+    "estimated_cost_usd REAL DEFAULT 0",
+    "actual_cost_usd REAL DEFAULT 0",
+    "token_count_input INTEGER DEFAULT 0",
+    "token_count_output INTEGER DEFAULT 0",
+    "execution_duration_ms INTEGER DEFAULT 0",
+    "retry_count INTEGER DEFAULT 0",
+  ]) {
+    try { db.exec(`ALTER TABLE tasks ADD COLUMN ${col}`); } catch { /* already exists */ }
+  }
+
+  // Agent cumulative efficiency
+  for (const col of [
+    "total_cost_usd REAL DEFAULT 0",
+    "total_tokens_used INTEGER DEFAULT 0",
+    "total_execution_ms INTEGER DEFAULT 0",
+    "success_rate REAL DEFAULT 1.0",
+    "last_active_at INTEGER",
+  ]) {
+    try { db.exec(`ALTER TABLE agents ADD COLUMN ${col}`); } catch { /* already exists */ }
+  }
+
+  // Project cost aggregation
+  for (const col of [
+    "total_cost_usd REAL DEFAULT 0",
+    "total_tasks_completed INTEGER DEFAULT 0",
+  ]) {
+    try { db.exec(`ALTER TABLE projects ADD COLUMN ${col}`); } catch { /* already exists */ }
+  }
+
+  // Daily metrics snapshots for time-series charts
+  try {
+    db.exec(`
+      CREATE TABLE IF NOT EXISTS empire_metrics_daily (
+        date_key TEXT NOT NULL,
+        metric_type TEXT NOT NULL,
+        metric_key TEXT NOT NULL,
+        metric_value REAL NOT NULL,
+        metadata_json TEXT,
+        created_at INTEGER DEFAULT (unixepoch()*1000),
+        PRIMARY KEY (date_key, metric_type, metric_key)
+      )
+    `);
+    db.exec("CREATE INDEX IF NOT EXISTS idx_empire_metrics_daily_type ON empire_metrics_daily(metric_type, date_key DESC)");
+  } catch { /* already exists */ }
 }
 
 function safeJsonParse(raw: string): unknown {

@@ -7,6 +7,7 @@ export const PROVIDER_ORDER: SkillHistoryProvider[] = [
   "gemini",
   "opencode",
   "kimi",
+  "picoclaw",
   "copilot",
   "antigravity",
   "api",
@@ -27,6 +28,7 @@ export function providerLabel(provider: SkillHistoryProvider): string {
   if (provider === "gemini") return "Gemini";
   if (provider === "opencode") return "OpenCode";
   if (provider === "kimi") return "Kimi Code";
+  if (provider === "picoclaw") return "PicoClaw";
   if (provider === "copilot") return "GitHub Copilot";
   if (provider === "antigravity") return "Antigravity";
   return "API Provider";

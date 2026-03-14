@@ -1,5 +1,5 @@
 import type { ApiProviderType, OAuthConnectProvider } from "../../api";
-import { AntigravityLogo, CliChatGPTLogo, CliClaudeLogo, CliGeminiLogo, CliKimiLogo, GitHubCopilotLogo } from "./Logos";
+import { AntigravityLogo, CliChatGPTLogo, CliClaudeLogo, CliGeminiLogo, CliKimiLogo, CliPicoClawLogo, GitHubCopilotLogo } from "./Logos";
 
 export const CLI_INFO: Record<string, { label: string; icon: React.ReactNode }> = {
   claude: { label: "Claude Code", icon: <CliClaudeLogo /> },
@@ -7,6 +7,7 @@ export const CLI_INFO: Record<string, { label: string; icon: React.ReactNode }> 
   gemini: { label: "Gemini CLI", icon: <CliGeminiLogo /> },
   opencode: { label: "OpenCode", icon: "⚪" },
   kimi: { label: "Kimi Code", icon: <CliKimiLogo /> },
+  picoclaw: { label: "PicoClaw", icon: <CliPicoClawLogo /> },
   copilot: { label: "GitHub Copilot", icon: "🚀" },
   antigravity: { label: "Antigravity", icon: "🌌" },
 };

@@ -31,6 +31,7 @@ import { createPlanningArchiveTools } from "./orchestration/planning-archive-too
 import { createProgressNotifyTools } from "./orchestration/progress-notify-tools.ts";
 import { createReviewFinalizeTools } from "./orchestration/review-finalize-tools.ts";
 import { createRunCompleteHandler } from "./orchestration/run-complete-handler.ts";
+import { createCostTrackingTools } from "./orchestration/cost-tracking-tools.ts";
 import { createReportWorkflowTools } from "./orchestration/report-workflow-tools.ts";
 import { createSessionReviewTools } from "./orchestration/session-review-tools.ts";
 import {
@@ -611,10 +612,13 @@ export function initializeWorkflowPartC(ctx: RuntimeContext): WorkflowOrchestrat
   // ---------------------------------------------------------------------------
   // Run completion handler — enhanced with review flow + CEO reporting
   // ---------------------------------------------------------------------------
+  const costTracking = createCostTrackingTools({ db, nowMs });
+
   const runCompleteHandler = createRunCompleteHandler({
     activeProcesses,
     stopProgressTimer,
     db,
+    recordTaskCompletion: costTracking.recordTaskCompletion,
     stopRequestedTasks,
     stopRequestModeByTask,
     appendTaskLog,
@@ -732,5 +736,6 @@ export function initializeWorkflowPartC(ctx: RuntimeContext): WorkflowOrchestrat
     scheduleNextReviewRound,
     handleTaskRunComplete,
     finishReview,
+    snapshotDailyMetrics: costTracking.snapshotDailyMetrics,
   };
 }
